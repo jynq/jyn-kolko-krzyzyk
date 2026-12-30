@@ -63,7 +63,6 @@ const App: React.FC = () => {
   const undo = useCallback(() => {
     if (!canUndo) return;
     setHistory((h) => {
-      // Against the computer, take back its reply too, so it is the human's turn again.
       const steps = mode === 'cpu' ? 2 : 1;
       return h.slice(0, Math.max(1, h.length - steps));
     });

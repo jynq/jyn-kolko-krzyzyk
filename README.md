@@ -1,39 +1,34 @@
-# Kółko i krzyżyk
+# Tic-tac-toe
 
-Gra w kółko i krzyżyk w React + TypeScript + Tailwind CSS (Vite).
+**English** | [Polski](README.pl.md)
 
-## Funkcje
+Tic-tac-toe built with React, TypeScript and Tailwind CSS. The interface is in Polish.
 
-- tryb dla dwóch graczy na jednym urządzeniu oraz gra z komputerem (poziom łatwy lub trudny, trudny nie przegrywa),
-- licznik wyników (X, O, remisy) zapisywany w przeglądarce,
-- cofanie ruchu, podświetlenie zwycięskiej linii, wynik pod planszą bez zasłaniania gry,
-- obsługa klawiatury: `1`–`9` stawia znak, `U` lub `Ctrl+Z` / `Cmd+Z` cofa ruch, `N` zaczyna nową grę,
-- etykiety dla czytników ekranu i ograniczenie animacji przy `prefers-reduced-motion`.
+**Play online:** https://kolko-krzyzyk.jyn.com.pl
 
-## Zagraj online i zainstaluj
+## Features
 
-Gra jest publikowana na GitHub Pages: https://kolko-krzyzyk.jyn.com.pl/
+- Two players on one device or a game against the computer (easy, or hard that never loses)
+- Saved score, undo and highlighted winning line
+- Keyboard: `1`–`9` places a mark, `U` or `Ctrl/Cmd+Z` undoes, `N` starts a new game
+- Installable PWA that works offline (browser menu → Install, or Share → Add to Home Screen on iOS)
 
-To aplikacja PWA, więc można ją zainstalować i grać bez internetu:
+## Installation
 
-- Android / Chrome / Edge: menu przeglądarki → „Zainstaluj aplikację” (lub ikona instalacji w pasku adresu),
-- iPhone / iPad (Safari): Udostępnij → „Do ekranu początkowego”.
-
-Każdy push na `main` buduje i wdraża grę automatycznie (`.github/workflows/deploy.yml`).
-
-## Uruchomienie
-
-Wymagany Node.js 22.12+.
+Requires Node.js 22.12 or newer.
 
 ```bash
+git clone https://github.com/jynq/jyn-kolko-krzyzyk.git
+cd jyn-kolko-krzyzyk
 npm install
-npm run dev      # serwer deweloperski na http://localhost:3000
-npm test         # testy (Vitest)
-npm run build    # sprawdzenie typów i build produkcyjny do dist/
+npm run dev
 ```
 
-## Struktura
+## Checks and build
 
-- `App.tsx` – stan gry, tryby, skróty klawiszowe,
-- `components/` – plansza, pole, tablica wyników, komunikat o wyniku,
-- `lib/game.ts` – logika gry i ruchy komputera (minimax), testy w `lib/game.test.ts`.
+```bash
+npm test
+npm run build
+```
+
+Pushes to `main` are deployed to GitHub Pages. Game logic is in `lib/game.ts`.
