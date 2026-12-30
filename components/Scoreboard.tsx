@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../hooks/useLanguage';
 import { Player, Score } from '../types';
 
 interface ScoreboardProps {
@@ -8,6 +9,7 @@ interface ScoreboardProps {
 }
 
 const Scoreboard: React.FC<ScoreboardProps> = ({ score, activePlayer, labels }) => {
+  const { text } = useLanguage();
   const card = (player: Player) => {
     const active = activePlayer === player;
     const color = player === 'X' ? 'text-cyan-300' : 'text-rose-300';
@@ -26,10 +28,10 @@ const Scoreboard: React.FC<ScoreboardProps> = ({ score, activePlayer, labels }) 
   };
 
   return (
-    <div className="w-full flex gap-2" role="group" aria-label="Wynik">
+    <div className="w-full flex gap-2" role="group" aria-label={text.score}>
       {card('X')}
       <div className="w-20 rounded-xl border border-slate-800 bg-slate-900 px-2 py-2 text-center">
-        <p className="text-xs font-semibold text-slate-400">Remisy</p>
+        <p className="text-xs font-semibold text-slate-400">{text.draws}</p>
         <p className="text-2xl font-black tabular-nums text-slate-300">{score.draws}</p>
       </div>
       {card('O')}

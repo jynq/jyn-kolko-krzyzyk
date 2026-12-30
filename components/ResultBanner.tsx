@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Trophy, Handshake, RotateCcw, Bot } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
 import { GameMode, GameStatus, Player } from '../types';
 
 interface ResultBannerProps {
@@ -10,6 +11,7 @@ interface ResultBannerProps {
 }
 
 const ResultBanner: React.FC<ResultBannerProps> = ({ status, winner, mode, onPlayAgain }) => {
+  const { result: text } = useLanguage().text;
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -20,13 +22,13 @@ const ResultBanner: React.FC<ResultBannerProps> = ({ status, winner, mode, onPla
 
   const cpuWon = mode === 'cpu' && winner === 'O';
   const title =
-    status === 'DRAW' ? 'Remis!' : cpuWon ? 'Komputer wygrywa' : mode === 'cpu' ? 'Wygrywasz!' : `Wygrywa ${winner}!`;
+    status === 'DRAW' ? text.draw : cpuWon ? text.computerWon : mode === 'cpu' ? text.youWon : text.playerWon(winner);
   const subtitle =
     status === 'DRAW'
-      ? 'Nikt nie dał się pokonać. Czas na rewanż!'
+      ? text.drawHint
       : cpuWon
-        ? 'Tym razem się nie udało. Spróbuj ponownie!'
-        : 'Gratulacje, świetna gra!';
+        ? text.computerWonHint
+        : text.wonHint;
 
   const Icon = status === 'DRAW' ? Handshake : cpuWon ? Bot : Trophy;
   const accent =
@@ -42,7 +44,7 @@ const ResultBanner: React.FC<ResultBannerProps> = ({ status, winner, mode, onPla
         <Icon className="w-7 h-7" aria-hidden />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-lg font-bold text-white leading-tight">{title}</p>
+        <p className="text-lg font-bold text-slate-50 leading-tight">{title}</p>
         <p className="text-sm text-slate-400">{subtitle}</p>
       </div>
       <button
@@ -52,7 +54,7 @@ const ResultBanner: React.FC<ResultBannerProps> = ({ status, winner, mode, onPla
         className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold transition-all shadow-lg active:scale-95 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-indigo-400/60"
       >
         <RotateCcw className="w-4 h-4" aria-hidden />
-        Jeszcze raz
+        {text.again}
       </button>
     </div>
   );

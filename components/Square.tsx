@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Circle } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
 import { Player, SquareValue } from '../types';
 
 interface SquareProps {
@@ -28,11 +29,10 @@ const Square: React.FC<SquareProps> = ({
   isDimmed,
   disabled,
 }) => {
+  const { text } = useLanguage();
   const row = Math.floor(index / 3) + 1;
   const col = (index % 3) + 1;
-  const label = `Pole ${index + 1} (wiersz ${row}, kolumna ${col}): ${
-    value ? `zajęte przez ${value}` : 'puste'
-  }`;
+  const label = text.square(index + 1, row, col, value);
 
   return (
     <button

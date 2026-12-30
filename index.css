@@ -17,8 +17,10 @@
 
 @layer base {
   html {
+    --page-glow: #1e1b4b;
+    --page-bg: #020617;
     color-scheme: dark;
-    background-color: #020617;
+    background-color: var(--page-bg);
   }
   body {
     @apply font-sans text-slate-50 antialiased;
@@ -29,4 +31,32 @@
   .kbd {
     @apply inline-block min-w-5 px-1 rounded border border-slate-700 bg-slate-800 text-slate-300 font-mono text-[10px] leading-4 text-center;
   }
+}
+
+:root[data-theme='light'] {
+  --page-glow: #e0e7ff;
+  --page-bg: #f8fafc;
+  --color-slate-50: #0f172a;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-400: #475569;
+  --color-slate-600: #64748b;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #ffffff;
+  --color-cyan-300: #0e7490;
+  --color-cyan-400: #0891b2;
+  --color-rose-300: #be123c;
+  --color-rose-400: #e11d48;
+  --color-indigo-200: #4338ca;
+  --color-indigo-300: #4f46e5;
+  --color-indigo-400: #6366f1;
+  --color-emerald-400: #059669;
+  color-scheme: light;
+}
+
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
