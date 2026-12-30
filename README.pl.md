@@ -2,7 +2,7 @@
 
 [English](README.md) | **Polski**
 
-Kółko i krzyżyk w React, TypeScript i Tailwind CSS. Interfejs po polsku.
+Kółko i krzyżyk w React, TypeScript i Tailwind CSS. Interfejs po polsku i po angielsku.
 
 **Zagraj online:** https://kolko-krzyzyk.jyn.com.pl
 
@@ -11,11 +11,12 @@ Kółko i krzyżyk w React, TypeScript i Tailwind CSS. Interfejs po polsku.
 - dwóch graczy na jednym urządzeniu albo gra z komputerem (łatwy lub trudny, który nie przegrywa)
 - zapisywany wynik, cofanie ruchu i podświetlenie zwycięskiej linii
 - klawiatura: `1`–`9` stawia znak, `U` lub `Ctrl/Cmd+Z` cofa, `N` zaczyna nową grę
+- motyw jasny i ciemny
 - instalowalna PWA działająca offline (menu przeglądarki → Zainstaluj, a w iOS Udostępnij → Do ekranu początkowego)
 
 ## Instalacja
 
-Wymaga Node.js 22.12 or newer.
+Wymaga Node.js 22.12 lub nowszego.
 
 ```bash
 git clone https://github.com/jynq/jyn-kolko-krzyzyk.git
