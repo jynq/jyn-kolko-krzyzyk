@@ -19,7 +19,7 @@
   html {
     --page-glow: #1e1b4b;
     --page-bg: #020617;
-    color-scheme: dark;
+    color-scheme: only dark;
     background-color: var(--page-bg);
   }
   body {
@@ -52,7 +52,7 @@
   --color-indigo-300: #4f46e5;
   --color-indigo-400: #6366f1;
   --color-emerald-400: #059669;
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 :root[data-theme-switching]::view-transition-old(root),
